@@ -51,9 +51,10 @@ function usejdk() {
 
   export JAVA_HOME="$jdk_path"
 
-  ln -sf "$JAVA_HOME/bin/java"  "$brew_prefix/bin/java"
-  ln -sf "$JAVA_HOME/bin/javac" "$brew_prefix/bin/javac"
-  ln -sf "$JAVA_HOME/bin/jar"   "$brew_prefix/bin/jar"
+  for cmd in "$jdk_path"/bin/*; do
+    [ -x "$cmd" ] || continue
+    ln -sf "$cmd" "$brew_prefix/bin/$(basename "$cmd")"
+  done
 
   export PATH="$JAVA_HOME/bin:$(echo "$PATH" | tr ':' '\n' | grep -v "$brew_prefix/opt/openjdk" | paste -sd ':' -)"
 
