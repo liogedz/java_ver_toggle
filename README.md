@@ -1,27 +1,4 @@
 ```bash
-# ===== Project Environment Lock =====
-# Change these paths to match your installed versions
-
-# 1️⃣ Java
-export JAVA_HOME="$HOME/.linuxbrew/opt/openjdk@21"
-export PATH="$JAVA_HOME/bin:$PATH"
-
-# 2️⃣ Maven
-export M2_HOME="$HOME/.linuxbrew/opt/maven"
-export PATH="$M2_HOME/bin:$PATH"
-
-# 3️⃣ Optional: Gradle (if used)
-export GRADLE_HOME="$HOME/.linuxbrew/opt/gradle"
-export PATH="$GRADLE_HOME/bin:$PATH"
-
-# ✅ Optional: Print versions to confirm
-java -version
-javac -version
-mvn -version
-gradle -version  # if you use Gradle
-```
-
-```bash
 # ===== JDK Switcher =====
 # Add this to ~/.bashrc or ~/.zshrc
 
